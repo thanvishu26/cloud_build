@@ -1,1 +1,4 @@
-
+terraform init
+terraform fmt -check
+terraform validate
+terraform plan
