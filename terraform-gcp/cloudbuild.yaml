@@ -1,4 +1,35 @@
-terraform init
-terraform fmt -check
-terraform validate
-terraform plan
+#terraform init
+#terraform fmt -check
+#terraform validate
+#terraform plan
+
+steps:
+  # Step 1: Initialize Terraform
+  - name: hashicorp/terraform:1.9.8
+    entrypoint: sh
+    args:
+      - -c
+      - terraform init
+
+  # Step 2: Check Terraform formatting
+  - name: hashicorp/terraform:1.9.8
+    args:
+      - fmt
+      - -check
+      - -recursive
+
+  # Step 3: Validate Terraform configuration
+  - name: hashicorp/terraform:1.9.8
+    args:
+      - validate
+
+  # Step 4: Generate Terraform execution plan
+  - name: hashicorp/terraform:1.9.8
+    args:
+      - plan
+      - -out=tfplan
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+timeout: 1200s
