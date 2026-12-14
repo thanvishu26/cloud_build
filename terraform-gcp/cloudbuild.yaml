@@ -1,7 +1,3 @@
-#terraform init
-#terraform fmt -check
-#terraform validate
-#terraform plan
 
 steps:
   # Step 1: Initialize Terraform
@@ -11,19 +7,19 @@ steps:
       - -c
       - terraform init
 
-  # Step 2: Check Terraform formatting
+  # Step 2: Check formatting
   - name: hashicorp/terraform:1.9.8
     args:
       - fmt
       - -check
       - -recursive
 
-  # Step 3: Validate Terraform configuration
+  # Step 3: Validate configuration
   - name: hashicorp/terraform:1.9.8
     args:
       - validate
 
-  # Step 4: Generate Terraform execution plan
+  # Step 4: Generate execution plan
   - name: hashicorp/terraform:1.9.8
     args:
       - plan
